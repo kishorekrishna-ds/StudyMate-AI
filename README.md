@@ -36,29 +36,7 @@ The system was developed using 12 NLP lecture documents, processed into 308 sear
 
 ## 🏗️ System Architecture
 
-```mermaid
-flowchart TD
-    A[User Question] --> B[Gradio Interface]
-    B --> C[FastAPI Backend]
-    C --> D[Retrieve Conversation History]
-    DB[(PostgreSQL)] --> D
-    D --> E[Contextual Query Rewriting]
-    E --> F{Relevance Gate}
-    F -->|Rejected| G[Insufficient Information]
-    F -->|Accepted| H[Query Decomposition]
-    H --> I[FAISS Semantic Retrieval]
-    H --> J[BM25 Keyword Retrieval]
-    I --> K[Reciprocal Rank Fusion]
-    J --> K
-    K --> L[Retrieved Lecture Context]
-    L --> M[Qwen2.5-3B-Instruct]
-    M --> N[Generated Answer with Sources]
-    N --> O[Save Conversation]
-    G --> O
-    O --> DB
-    O --> P[Return Response via FastAPI]
-    P --> Q[Display Answer in Gradio]
-```
+![StudyMate AI Architecture](screenshots/architecture.jpeg)
 
 ## 🛠️ Technology Stack
 
@@ -79,7 +57,6 @@ flowchart TD
 | Evaluation Integration | LangChain |
 | Model Integration | Hugging Face Transformers |
 | Embedding Framework | Sentence Transformers |
-| Container Configuration | Docker |
 | Development Environment | Kaggle GPU |
 
 ## 📊 Evaluation and Benchmarking
@@ -108,6 +85,10 @@ to improve multi-concept question answering.
 | Answer Relevancy | 0.8218 | 0.8074 | **0.8654** |
 | Context Precision | 0.7074 | **0.7305** | 0.6488 |
 | Context Recall | 0.6950 | 0.7376 | **0.7979** |
+
+### Performance Comparison
+
+![RAGAS Performance Comparison](screenshots/performance.jpeg)
 
 The benchmark contains 47 in-domain questions and 3 out-of-domain
 questions. Out-of-domain rejection behaviour was also assessed
@@ -157,6 +138,10 @@ A similarity threshold of 0.25 was selected through experimentation.
 | In-domain questions accepted | 46/47 |
 | Out-of-domain questions rejected | 2/3 |
 
+### Relevance Gate Performance
+
+![Relevance Gate Evaluation](screenshots/relevance_gate.jpeg)
+
 The gate reduces unsupported responses, although false positives
 and false negatives remain possible.
 
@@ -164,6 +149,12 @@ and false negatives remain possible.
 
 ```text
 StudyMate-AI/
+├── screenshots/
+│   ├── architecture.jpeg
+│   ├── evaluation.jpeg
+│   ├── performance.jpeg
+│   └── relevance_gate.jpeg
+├── .gitignore
 ├── app.py
 ├── engine.py
 ├── functions.py
@@ -225,7 +216,6 @@ python app.py
 - Evaluation is limited to a 50-question academic benchmark.
 - GPU resources are required for the current inference configuration.
 - A fresh installation requires preparation of retrieval artifacts.
-- Docker deployment has yet to be independently validated.
 
 ## 🔮 Future Improvements
 
@@ -234,6 +224,7 @@ python app.py
 - Automated document ingestion
 - Larger independent evaluation datasets
 - Cloud deployment and inference optimisation
+- Docker containerisation and deployment validation
 
 ## 👨‍💻 Author
 
