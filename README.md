@@ -167,7 +167,6 @@ StudyMate-AI/
 ├── engine.py
 ├── functions.py
 ├── requirements.txt
-├── Dockerfile
 └── README.md
 ```
 
