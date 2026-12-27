@@ -2,6 +2,14 @@
 
 An end-to-end conversational AI tutor built using Retrieval-Augmented Generation (RAG), designed to answer academic questions using lecture materials with source attribution and persistent conversational memory.
 
+## 🎬 Project Demonstration
+
+[▶ View StudyMate AI Demo](https://github.com/kishorekrishna-ds/StudyMate-AI/releases/tag/v1.0.0)
+
+A 63-second demonstration showcasing conversational memory,
+lecture-based question answering, source attribution and
+out-of-domain filtering.
+
 ## 📌 Project Overview
 
 StudyMate AI explores how retrieval strategies, query decomposition and conversational memory can improve the reliability of LLM-generated academic responses.
