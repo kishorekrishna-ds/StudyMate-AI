@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# StudyMate AI private files
+.env.*
+artifacts/
+.gradio/
+*.pem
+*.pkl
+*.bin
+*.pdf
